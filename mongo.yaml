@@ -1,15 +1,16 @@
-
 services:
   mongo:
     image: mongo:latest
     container_name: mongo_container
-
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: 1122
     ports:
-      - 27017:27017
-      
+      - '27017:27017'
+    volumes:
+      # Use forward slashes
+      - C:/Users/DELL/desktop/data:/data/db
+
   mongo-express:
     image: mongo-express:latest
     container_name: mongo_express_container
@@ -18,5 +19,4 @@ services:
       ME_CONFIG_MONGODB_ADMINPASSWORD: 1122
       ME_CONFIG_MONGODB_URL: mongodb://admin:1122@mongo:27017/
     ports:
-      - 8081:8081
-   
+      - '8081:8081'
